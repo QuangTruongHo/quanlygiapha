@@ -1,0 +1,57 @@
+/* --- CSS CHO TRANG QUẢN LÝ NGƯỜI DÙNG --- */
+
+/* Bố cục cho bảng danh sách người dùng */
+.user-table-header, .user-table-row {
+  grid-template-columns: 2fr 2fr 1.2fr 1fr 1fr; /* Điều chỉnh lại các cột */
+}
+
+/* Style cho các thẻ vai trò (role tags) */
+.role-tag {
+  padding: 4px 10px;
+  border-radius: 16px; /* Bo tròn hơn */
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #fff;
+  display: inline-block;
+  text-align: center;
+}
+
+.role-tag.admin {
+  background-color: #e63946; /* Màu đỏ cho Admin */
+}
+
+.role-tag.manager {
+  background-color: #457b9d; /* Màu xanh cho Manager */
+}
+
+.role-tag.member {
+  background-color: #6c757d; /* Màu xám cho Member */
+}
+
+/* Giới hạn chiều rộng của modal Thêm/Sửa Người dùng */
+.user-modal {
+  max-width: 800px;
+}
+
+/* Sửa lỗi giao diện cho các ô dropdown trong modal */
+.user-modal .select-input-wrapper {
+    position: relative;
+}
+
+.user-modal .select-icon {
+    position: absolute;
+    right: 15px;
+    top: 60%;
+    transform: translateY(-50%);
+    color: #adb5bd;
+    pointer-events: none;
+}
+
+.user-modal .form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #fff;
+    cursor: pointer;
+}
+

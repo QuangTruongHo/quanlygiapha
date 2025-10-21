@@ -1,0 +1,91 @@
+/* --- CSS CHO TRANG LỊCH SỬ DÒNG HỌ --- */
+
+.history-page .page-header {
+  margin-bottom: 30px;
+}
+
+.history-main-content {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.history-title-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.history-logo {
+  width: 50px;
+  margin-bottom: 10px;
+}
+
+.history-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.history-list {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.history-item {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.history-header {
+  width: 100%;
+  background-color: #fff;
+  padding: 20px 25px;
+  text-align: left;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.history-item.active .history-header {
+  background-color: #f8f9fa;
+}
+
+.accordion-icon {
+  transition: transform 0.3s ease-in-out;
+}
+
+.history-item.active .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.history-content {
+  max-height: 0; /* Ẩn nội dung mặc định */
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+}
+
+.history-item.active .history-content {
+  max-height: 500px; /* Chiều cao tối đa khi mở ra, bạn có thể điều chỉnh */
+  padding: 0 25px 20px 25px;
+}
+
+.history-content p {
+  margin: 0;
+  line-height: 1.7;
+  color: #495057;
+}

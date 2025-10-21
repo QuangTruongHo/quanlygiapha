@@ -1,0 +1,181 @@
+/* Tổng thể trang */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Khung đăng nhập chính */
+.login-container {
+  display: flex;
+  width: 900px;
+  height: 600px;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* Đảm bảo các góc tròn được áp dụng */
+}
+
+/* Phần hình ảnh bên trái */
+.login-image-section {
+  flex: 1;
+}
+
+.login-image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Phần form bên phải */
+.login-form-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+}
+
+/* Logo */
+.logo-container {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-image {
+  width: 240px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+.logo-text-small {
+  font-size: 0.8rem;
+  color: #888;
+  letter-spacing: 2px;
+}
+
+/* Tiêu đề */
+.welcome-text {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+/* Nhóm input */
+.input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #a02d2d;
+}
+
+.password-toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  color: #aaa;
+  cursor: pointer;
+}
+
+/* Nhóm tùy chọn (Ghi nhớ, Quên mật khẩu) */
+.options-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  color: #555;
+  cursor: pointer;
+}
+
+.remember-me input {
+  margin-right: 8px;
+}
+
+.forgot-password {
+  color: #a02d2d;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* Nút Đăng nhập */
+.login-button {
+  width: 100%;
+  padding: 15px;
+  background-color: #a02d2d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.login-button:hover {
+  background-color: #8c2626;
+  transform: translateY(-2px);
+}
+
+
+.login-button:hover {
+  background-color: #8c2626;
+  transform: translateY(-2px);
+}
+
+/* --- CSS MỚI CHO THÔNG BÁO LỖI VÀ TRẠNG THÁI LOADING --- */
+.error-message {
+  color: #a02d2d;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.login-button:disabled {
+  background-color: #bfa8a8;
+  cursor: not-allowed;
+}

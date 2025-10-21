@@ -1,0 +1,311 @@
+/* --- CSS CHO TRANG CÂY GIA PHẢ --- */
+
+.page-container {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.page-header label { font-weight: 500; color: #6c757d; }
+
+.select-wrapper { position: relative; }
+
+#family-select {
+  padding: 8px 30px 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  font-size: 1rem;
+  background-color: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #6c757d;
+}
+
+/* --- PHẦN CÂY GIA PHẢ --- */
+.tree-container-wrapper {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.tree-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tree-logo { width: 50px; margin-bottom: 10px; }
+
+.tree-title span { font-weight: 600; font-size: 1.1rem; }
+.tree-title small { font-size: 0.7rem; letter-spacing: 1px; color: #6c757d; display: block; text-align: center; }
+
+.tree {
+  display: flex;
+  justify-content: center;
+}
+
+.tree-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 20px 5px; /* Giảm padding ngang */
+}
+
+/* --- PHẦN MỚI CHO CẶP VỢ CHỒNG --- */
+.tree-node-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Đường kẻ ngang nối vợ chồng */
+.tree-node-group > .tree-node:first-child:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 40px; /* Căn giữa theo chiều dọc của avatar */
+    width: 20px; /* Khoảng cách giữa 2 vợ chồng */
+    border-top: 2px solid #ccc;
+}
+/* -------------------------------- */
+
+
+.tree-level {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin-top: 40px;
+}
+
+/* Đường kẻ dọc từ đường nối vợ chồng xuống các con */
+.tree-node-group + .tree-level::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  border-left: 2px solid #ccc;
+  width: 0;
+  height: 20px;
+}
+
+/* Đường kẻ ngang nối các anh em */
+.tree-level::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  border-top: 2px solid #ccc;
+  width: 100%;
+  height: 0;
+}
+
+/* Giới hạn đường kẻ ngang cho node đầu và cuối */
+.tree-level > .tree-branch:first-child::before {
+  left: 50%;
+  width: 50%;
+}
+.tree-level > .tree-branch:last-child::before {
+  width: 50%;
+}
+/* Bỏ đường kẻ ngang nếu chỉ có một con */
+.tree-level > .tree-branch:first-child:last-child::before {
+  display: none;
+}
+
+/* Đường kẻ dọc nối con lên đường kẻ ngang của cha */
+.tree-branch::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  border-left: 2px solid #ccc;
+  width: 0;
+  height: 20px;
+}
+
+.tree-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 120px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  margin: 0 10px; /* Tạo khoảng cách giữa vợ chồng */
+}
+.tree-node:hover {
+  transform: scale(1.05);
+}
+
+.node-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 10px;
+}
+
+.node-name { font-weight: 600; margin: 0; }
+.node-birthyear { font-size: 0.9rem; color: #6c757d; margin: 4px 0 0 0; }
+
+/* --- CSS CHO MODAL CHI TIẾT THÀNH VIÊN --- */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 800px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #6c757d;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.modal-logo {
+  width: 50px;
+  margin-bottom: 10px;
+}
+.modal-title span {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.modal-title small {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: #6c757d;
+  display: block;
+  text-align: center;
+}
+
+.detail-form {
+  display: flex;
+  gap: 30px;
+}
+
+.form-left, .form-right {
+  flex: 1;
+}
+
+.form-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.detail-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 5px;
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background-color: #f8f9fa; /* Màu nền cho input chỉ đọc */
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.form-group-row {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.relations-title {
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal-exit-button {
+  float: right;
+  margin-top: 15px;
+  padding: 10px 30px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.modal-exit-button:hover {
+  background-color: #f1f3f5;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+  .detail-form {
+    flex-direction: column;
+  }
+}
+

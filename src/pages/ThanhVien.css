@@ -1,0 +1,181 @@
+/* --- CSS CHO TRANG THÀNH VIÊN --- */
+.page-container {
+  padding: 24px;
+}
+
+.page-main-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.page-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap; /* Cho phép các phần tử xuống dòng trên màn hình nhỏ */
+  gap: 15px;
+}
+
+.search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 10px 15px 10px 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #adb5bd;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Tái sử dụng style cho select và nút add */
+.select-wrapper { position: relative; }
+.filter-controls select {
+  padding: 10px 30px 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  background-color: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+}
+.select-arrow { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #6c757d; }
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Table */
+.member-table-header, .member-table-row {
+  grid-template-columns: 0.5fr 2fr 1fr 0.5fr 1fr 1.5fr;
+}
+
+/* --- MODAL THÊM/SỬA THÀNH VIÊN (ĐÃ SỬA LỖI) --- */
+.modal-content-form.member-modal {
+  max-width: 850px;
+  max-height: 90vh; /* 1. GIỚI HẠN CHIỀU CAO: Ngăn modal cao hơn 90% chiều cao màn hình */
+  overflow-y: auto;  /* 2. CHO PHÉP CUỘN: Nếu nội dung dài hơn, sẽ có thanh cuộn dọc */
+}
+
+.date-input-wrapper, .select-input-wrapper {
+  position: relative;
+}
+
+.date-icon, .select-icon {
+  position: absolute;
+  right: 15px;
+  top: 60%;
+  transform: translateY(-50%);
+  color: #adb5bd;
+  pointer-events: none;
+}
+
+.member-modal .form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.member-modal .relations-title {
+  font-weight: 500;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  color: #495057;
+}
+
+.member-modal .form-group label {
+  font-weight: 500;
+  color: #495057;
+}
+
+/* --- 3. PHẦN RESPONSIVE CHO MODAL --- */
+@media (max-width: 992px) {
+  /* Khi màn hình nhỏ hơn 992px */
+  .add-family-form {
+    flex-direction: column; /* Xếp 2 cột của form chồng lên nhau */
+  }
+
+  .modal-content-form.member-modal {
+    max-width: 500px; /* Thu nhỏ chiều rộng tối đa của modal */
+  }
+}
+/* --- CSS CHO MODAL XÁC NHẬN XÓA --- */
+.confirm-delete-modal {
+  max-width: 400px;
+  text-align: center;
+  padding: 40px 30px;
+}
+
+.confirm-delete-icon {
+  font-size: 3rem;
+  color: #e63946; /* Màu đỏ cảnh báo */
+  margin-bottom: 20px;
+}
+
+.confirm-delete-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.confirm-delete-text {
+  color: #6c757d;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.confirm-delete-text strong {
+  color: var(--text-color);
+}
+
+.confirm-delete-modal .form-actions {
+  justify-content: center; /* Căn giữa các nút Hủy và Xóa */
+}
+
+.delete-confirm-btn {
+  padding: 10px 30px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #e63946;
+  color: #fff;
+  transition: background-color 0.2s;
+}
+
+.delete-confirm-btn:hover {
+  background-color: #c9302c; /* Màu đỏ đậm hơn khi hover */
+}
+
+
+

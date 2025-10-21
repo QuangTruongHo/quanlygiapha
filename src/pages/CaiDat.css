@@ -1,0 +1,52 @@
+/* --- CSS CHO TRANG CÀI ĐẶT --- */
+
+.settings-grid {
+  display: grid;
+  /* Tạo các cột có chiều rộng tối thiểu 350px, tự động lấp đầy không gian */
+  /* Nếu không đủ chỗ, các card sẽ tự xuống dòng */
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px; /* Khoảng cách giữa 2 card */
+}
+
+.settings-card {
+  background-color: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 25px;
+}
+
+.settings-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.profile-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.profile-avatar-section img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+/* Tái sử dụng style cho các form group và nút bấm từ file CSS chung */
+/* Đảm bảo file CaiDat.jsx đã import các style chung đó */
+
